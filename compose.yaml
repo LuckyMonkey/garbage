@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-demo_stack}
+      POSTGRES_USER: ${POSTGRES_USER:-demo_stack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo_stack}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-demo_stack} -d ${POSTGRES_DB:-demo_stack}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  php:
+    build:
+      context: ./php
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_NAME: ${APP_NAME:-PHP React Islands Demo}
+      APP_URL: ${APP_URL:-http://demo.localhost}
+      SESSION_NAME: ${SESSION_NAME:-demo_stack_session}
+      APP_SECRET: ${APP_SECRET:-change-me-for-real-deploys}
+      DB_HOST: ${POSTGRES_HOST:-db}
+      DB_PORT: ${POSTGRES_PORT:-5432}
+      DB_NAME: ${POSTGRES_DB:-demo_stack}
+      DB_USER: ${POSTGRES_USER:-demo_stack}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-demo_stack}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "9000"
+    restart: unless-stopped
+
+  react:
+    build:
+      context: ./react
+    expose:
+      - "80"
+    restart: unless-stopped
+
+  canary:
+    image: caddy:2-alpine
+    depends_on:
+      - php
+      - react
+    ports:
+      - "80:80"
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./php/public:/srv/php-public:ro
+    restart: unless-stopped
+
+volumes:
+  db-data:

@@ -1,0 +1,19 @@
+{
+  auto_https off
+}
+
+demo.localhost, localhost {
+  encode zstd gzip
+  root * /srv/php-public
+
+  @assets path /assets/*
+  handle @assets {
+    reverse_proxy react:80
+  }
+
+  handle {
+    try_files {path} {path}/ /index.php?{query}
+    php_fastcgi php:9000
+  }
+}
+

@@ -1,0 +1,28 @@
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: local("Font Awesome 6 Free Solid"), local("Font Awesome 6 Free");
+}
+
+.fa-solid {
+  display: inline-block;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+  speak: none;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fa-moon::before {
+  content: "\f186";
+}
+
+.fa-sun::before {
+  content: "\f185";
+}
+
