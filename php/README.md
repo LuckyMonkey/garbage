@@ -12,6 +12,8 @@ Responsibilities:
 
 It does not serve browser traffic directly. `canary` sits in front of it.
 
+The image also includes `nano` with syntax highlighting enabled, so shell-based edits inside the container are readable.
+
 ## Path Map
 
 ```text
@@ -74,3 +76,7 @@ If the browser does not load React:
 - the page remains readable in Lynx
 
 The only thing missing is client-side enhancement.
+
+## Visual Layer
+
+The server-rendered page uses a glassy card layout, stronger focus states, and code blocks that are readable in both dark and light themes. Those styles live in [`php/public/site.css`](./public/site.css).

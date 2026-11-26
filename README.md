@@ -107,8 +107,10 @@ See [DATA-FLOW.md](./DATA-FLOW.md) for the per-demo exchanges.
 
 - There is no monorepo tool here.
 - The PHP app and the React app have their own Dockerfiles and their own runtime images.
+- Both runtime images include `nano` so container shell sessions have syntax highlighting and sane defaults.
 - The React bundle is static and served from the `react` container.
 - The PHP page still renders useful HTML if React never loads.
+- The page styling includes clearer focus states, deeper surfaces, and better code-block presentation.
 
 ## AWS Deployment
 

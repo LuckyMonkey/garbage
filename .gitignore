@@ -4,4 +4,4 @@ react/node_modules/
 react/dist/
 .DS_Store
 *.log
-
+*.swp

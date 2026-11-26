@@ -11,6 +11,8 @@ Responsibilities:
 
 The runtime is intentionally separate from PHP.
 
+The image also includes `nano`, so the container is easier to inspect and edit when you exec into it.
+
 ## Boot Pattern
 
 React does not own the page shell. It attaches to server-rendered containers with `data-island`.
@@ -74,3 +76,7 @@ The bundle is loaded by PHP only when the browser is not in plain mode.
 
 Every island has a server-rendered fallback in `php/public/index.php`.
 The browser can still use the page without JavaScript because the PHP forms and lists remain present.
+
+## Visual Layer
+
+The React bundle inherits the server styling, so the improved card surfaces, focus rings, and code blocks are applied whether an island is hydrated or not.
